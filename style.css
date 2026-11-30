@@ -51,10 +51,11 @@ body:not(.series) .copy { margin-top: auto; }
   .next:hover img { transform: scale(1.04); }
   #prog { position: fixed; left: var(--side); right: 0; bottom: 0; height: 2px; background: var(--fg); transform: scaleX(0); transform-origin: left; z-index: 6; opacity: .6; }
   /* Home: the series side by side, opening as you move across */
-  .slices { display: flex; height: 100vh; height: 100dvh; padding-left: var(--side); }
-  .slice { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .9s cubic-bezier(.2,.7,.2,1); }
+  .slices { display: flex; height: 100vh; height: 100dvh; padding-left: var(--side); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; --w: clamp(230px, 17vw, 320px); }
+  .slices::-webkit-scrollbar { display: none; }
+  .slice { position: relative; flex: 1 0 var(--w); min-width: 0; overflow: hidden; transition: flex-basis .9s cubic-bezier(.2,.7,.2,1); }
   .slice img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .slice:hover, .slice:focus-visible { flex-grow: 3.2; }
+  .slice:hover, .slice:focus-visible { flex-basis: calc(var(--w) * 1.7); }
 }
 .tx h1, .tx h2 { font-weight: 400; margin: 0 0 .4rem; line-height: 1.2; }
 .tx h2 { font-size: 1.7rem; margin-top: 1.6rem; }
@@ -102,7 +103,8 @@ body:not(.series) .copy { margin-top: auto; }
   .slice > span { font-size: .95rem; padding: 5rem .6rem 1rem; white-space: normal; }
   .page { padding: 3rem 1.5rem; }
 }
-@media (min-width: 561px) and (max-width: 2100px) {
+@media (min-width: 561px) and (max-width: 1150px) {
+  .slices { --w: 130px; }
   /* Slim covers: the title runs up the side, still one line */
   .slice > span { top: 0; padding: 1.2rem 0 1.2rem .5rem; white-space: nowrap; writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); display: flex; align-items: center; gap: .35em; justify-content: flex-start; background: linear-gradient(to right, transparent 25%, rgba(0,0,0,.68)); }
 }
@@ -145,3 +147,8 @@ html.fs, html.fs body { overflow: hidden; }
 /* Science: back to the main site */
 .side nav a.science { display: inline-block; border: 1px solid currentColor; padding: .25rem .9rem; opacity: 1; } .side nav a.science::after { display: none; }
 .side nav a.science:hover { background: var(--fg); color: var(--bg); }
+
+/* Arrows */
+.ar { position: fixed; top: 50%; margin-top: -24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--fg); background: var(--bg); box-shadow: 0 1px 10px rgba(0,0,0,.28); z-index: 7; transition: opacity .25s; opacity: .92; }
+.ar:hover { opacity: 1; background: var(--fg); color: var(--bg); } .ar.l { left: calc(var(--side) + 14px); } .ar.r { right: 14px; } .ar[hidden] { display: none; }
+@media (max-width: 560px) { .ar { display: none; } }

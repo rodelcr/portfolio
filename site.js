@@ -18,6 +18,27 @@
   // Then fetch the rest of the strip in order, so nothing is still loading when you reach it.
   addEventListener('load', function () { (function next(k) { if (k >= ims.length) return; var im = ims[k]; if (im.complete && im.naturalWidth) return next(k + 1); var f = function () { next(k + 1); }; im.addEventListener('load', f, { once: true }); im.addEventListener('error', f, { once: true }); im.loading = 'eager'; })(0); });
 
+  // Arrows for anything that reads sideways. They disappear at either end.
+  function arrows(el, move) {
+    function mk(cls, name, path) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ar ' + cls; b.setAttribute('aria-label', name);
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+      b.addEventListener('click', function () { move(cls === 'r' ? 1 : -1); }); document.body.appendChild(b); return b;
+    }
+    var l = mk('l', 'Scroll back', 'M15 5 8 12l7 7'), r = mk('r', 'Scroll on', 'M9 5l7 7-7 7');
+    function set() { var m = el.scrollWidth - el.clientWidth; l.hidden = el.scrollLeft < 4; r.hidden = el.scrollLeft > m - 4; }
+    el.addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); addEventListener('load', set); matchMedia('(min-width: 561px)').addEventListener('change', set); if (window.ResizeObserver) { var ro = new ResizeObserver(set); ro.observe(el); [].forEach.call(el.children, function (c) { ro.observe(c); }); } set();
+  }
+  // Landing page
+  var home = $('.slices');
+  if (home) {
+    var big = matchMedia('(min-width: 561px)');
+    var by = function (d) { var w = home.querySelector('.slice').offsetWidth; home.scrollBy({ left: d * Math.max(w, (home.clientWidth - side.offsetWidth) * 0.6), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    arrows(home, by);
+    addEventListener('wheel', function (e) { if (!big.matches || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; e.preventDefault(); home.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1); }, { passive: false });
+    addEventListener('keydown', function (e) { if (!big.matches || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } });
+  }
+
   var strip = $('.strip'); if (!strip) return;
 
   // ---- one photo fills the window (the browser itself never goes full screen)
@@ -145,5 +166,5 @@
   addEventListener('pointermove', function (e) { if (x0 === null) return; moved = Math.max(moved, Math.abs(e.clientX - x0)); if (moved > 4) { strip.classList.add('drag'); strip.scrollLeft = s0 - (e.clientX - x0); } });
   addEventListener('pointerup', function (e) { if (x0 === null) return; x0 = null; strip.classList.remove('drag'); });
   function land() { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && wide.matches) { target = clamp(edge(el)); strip.scrollLeft = target; } update(); }
-  land(); addEventListener('hashchange', land);
+  land(); addEventListener('hashchange', land); arrows(strip, jump);
 })();
