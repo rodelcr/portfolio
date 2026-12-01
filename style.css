@@ -26,7 +26,12 @@ mark.slot { background: var(--slot); color: var(--slotfg); }
 .side .minor { margin-top: 1.6rem; }
 .note { margin-top: auto; }
 .note p { margin: 0; }
-#cap { font-size: 1rem; line-height: 1.4; }
+#cap { font-size: .95rem; line-height: 1.4; color: var(--muted); }
+#cap .cs { display: none; }
+#cap em { display: block; font-size: 1.3rem; line-height: 1.25; color: var(--fg); margin-bottom: .3rem; }
+.side { overflow-y: auto; scrollbar-width: none; }
+.side::-webkit-scrollbar { display: none; }
+@media (max-height: 860px) { .side ul { margin-top: 1.5rem; } .side li { margin-bottom: .25rem; } .side .minor { margin-top: 1rem; } .side { padding-top: 1.8rem; } }
 #count { font-size: .9rem; opacity: .8; margin-top: .5rem; font-variant-numeric: oldstyle-nums; }
 .copy { font-size: .85rem; opacity: .8; margin: 1rem 0 0; white-space: nowrap; }
 body:not(.series) .copy { margin-top: auto; }
