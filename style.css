@@ -88,7 +88,9 @@ body:not(.series) .copy { margin-top: auto; }
   .side nav { display: none; padding: .4rem 0 .6rem; } .side.open nav { display: block; }
   .side ul { margin-top: .8rem; } .note, .copy { display: none; }
   .ph { margin: 0 0 1.4rem; } .ph img { width: 100%; height: auto; display: block; }
-  .ph figcaption { padding: .5rem 1.25rem 0; font-size: .98rem; color: var(--muted); }
+  .ph { background-color: transparent; }
+  .ph figcaption { padding: .55rem 1.25rem 0; font-size: .98rem; line-height: 1.35; color: var(--muted); }
+  .ph figcaption em { display: block; font-size: 1.15rem; color: var(--fg); } .ph figcaption .cs { display: none; }
   .tx { padding: 1.5rem 1.25rem 3rem; } .tx h1 { font-size: clamp(1.25rem, 6vw, 1.8rem); white-space: nowrap; }
   .slice, .next { position: relative; display: block; } .slice img, .next img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
   .slice > span, .next > span { padding: 4rem 1.25rem 1rem; font-size: 1.2rem; }
